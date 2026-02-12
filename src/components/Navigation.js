@@ -24,22 +24,18 @@ const Navigation = () => {
 
   return (
     <nav className="main-nav">
-      <div className="nav-header">
-        <div className="logo">
-          <img src="/metavara-logo.png" alt="Metavara Logo" className="logo-image" />
-          <span>METAVARA TECHNOLOGIES</span>
-        </div>
-      </div>
       <div className="nav-content">
+        <Link to="/" className="navbar-logo" onClick={closeMobileMenu}>
+          <img src="/metavara-logo.png" alt="Metavara Logo" className="logo-image" />
+          <span className="logo-text">
+            <span className="logo-meta">META</span><span className="logo-vara">VARA</span>
+            <span className="logo-technologies">TECHNOLOGIES</span>
+          </span>
+        </Link>
         <button className="menu-toggle" onClick={toggleMobileMenu}>
           ☰
         </button>
         <ul className={`nav-menu ${mobileMenuOpen ? 'active' : ''}`} id="navMenu">
-          <li className="nav-item">
-            <Link className={`nav-link ${isActive('/')}`} to="/" onClick={closeMobileMenu}>
-              Home
-            </Link>
-          </li>
           <li className="nav-item">
             <span
               className="nav-link"
@@ -54,6 +50,9 @@ const Navigation = () => {
               <Link className={`dropdown-item ${isActive('/leadership')}`} to="/leadership" onClick={closeMobileMenu}>
                 Leadership
               </Link>
+              <Link className={`dropdown-item ${isActive('/our-people')}`} to="/our-people" onClick={closeMobileMenu}>
+                Our People
+              </Link>
             </div>
           </li>
           <li className="nav-item">
@@ -64,46 +63,35 @@ const Navigation = () => {
               Core Services
             </span>
             <div className={`dropdown-menu ${coreServicesOpen ? 'show' : ''}`}>
-              <Link className={`dropdown-item ${isActive('/digital-transformation')}`} to="/digital-transformation" onClick={closeMobileMenu}>
-                Digital Transformation
+              <Link className={`dropdown-item ${isActive('/application-development')}`} to="/application-development" onClick={closeMobileMenu}>
+                Application Development
+              </Link>
+              <Link className={`dropdown-item ${isActive('/mobile-app-development')}`} to="/mobile-app-development" onClick={closeMobileMenu}>
+                Mobile App Development
               </Link>
               <Link className={`dropdown-item ${isActive('/cyber-security')}`} to="/cyber-security" onClick={closeMobileMenu}>
                 Cyber Security
               </Link>
+              <Link className={`dropdown-item ${isActive('/ai-ml')}`} to="/ai-ml" onClick={closeMobileMenu}>
+                AI & ML
+              </Link>
+              <Link className={`dropdown-item ${isActive('/digital-transformation')}`} to="/digital-transformation" onClick={closeMobileMenu}>
+                Digital Transformation
+              </Link>
               <Link className={`dropdown-item ${isActive('/it-consulting')}`} to="/it-consulting" onClick={closeMobileMenu}>
                 IT Consulting
               </Link>
-              <Link className={`dropdown-item ${isActive('/it-solutions')}`} to="/it-solutions" onClick={closeMobileMenu}>
-                IT Solutions Provider
+              <Link className={`dropdown-item ${isActive('/program-project-management')}`} to="/program-project-management" onClick={closeMobileMenu}>
+                Program & Project Management
               </Link>
-              <Link className={`dropdown-item ${isActive('/ai-solutions')}`} to="/ai-solutions" onClick={closeMobileMenu}>
-                AI-Based Solutions
+              <Link className={`dropdown-item ${isActive('/agile-services')}`} to="/agile-services" onClick={closeMobileMenu}>
+                Agile Services
               </Link>
             </div>
           </li>
           <li className="nav-item">
-            <Link className={`nav-link ${isActive('/our-work')}`} to="/our-work" onClick={closeMobileMenu}>
-              Our Work
-            </Link>
-          </li>
-          <li className="nav-item">
-            <Link className={`nav-link ${isActive('/industries')}`} to="/industries" onClick={closeMobileMenu}>
-              Industries
-            </Link>
-          </li>
-          <li className="nav-item">
-            <Link className={`nav-link ${isActive('/our-services')}`} to="/our-services" onClick={closeMobileMenu}>
-              Our Services
-            </Link>
-          </li>
-          <li className="nav-item">
-            <Link className={`nav-link ${isActive('/our-people')}`} to="/our-people" onClick={closeMobileMenu}>
-              Our People
-            </Link>
-          </li>
-          <li className="nav-item">
-            <Link className={`nav-link ${isActive('/our-clients')}`} to="/our-clients" onClick={closeMobileMenu}>
-              Our Clients
+            <Link className={`nav-link ${isActive('/our-partners')}`} to="/our-partners" onClick={closeMobileMenu}>
+              Partners
             </Link>
           </li>
           <li className="nav-item">

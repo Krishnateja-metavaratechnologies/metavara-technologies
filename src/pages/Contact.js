@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 import '../styles/Pages.css';
 import '../styles/Contact.css';
+import apiService from '../services/api';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
+    reason: 'general',
     message: ''
   });
   const [submitted, setSubmitted] = useState(false);
@@ -17,15 +19,20 @@ const Contact = () => {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    console.log('Form submitted:', formData);
-    setSubmitted(true);
-    setTimeout(() => {
-      setSubmitted(false);
-      setFormData({ name: '', email: '', message: '' });
-    }, 3000);
+    try {
+      await apiService.submitLead(formData);
+      setSubmitted(true);
+      setTimeout(() => {
+        setSubmitted(false);
+        setFormData({ name: '', email: '', reason: 'general', message: '' });
+      }, 3000);
+    } catch (error) {
+      console.error('Failed to submit lead:', error);
+      alert('Failed to send message. Please try again.');
+    }
   };
 
   return (
@@ -39,8 +46,8 @@ const Contact = () => {
         <div className="contact-left-column">
           <div className="contact-info-box">
             <h2>Contact Information</h2>
-            <p><strong>📞 Phone:</strong> +91 XXXX XXXXXX</p>
-            <p><strong>📧 Email:</strong> info@metavaratech.com</p>
+            <p><strong>📞 Phone:</strong> <a href="tel:+919538027892" style={{ color: 'inherit', textDecoration: 'none' }}>+91 9538027892</a></p>
+            <p><strong>📧 Email:</strong> <a href="mailto:mvt.hr@metavaratechnologies.com" style={{ color: 'inherit', textDecoration: 'none' }}>mvt.hr@metavaratechnologies.com</a></p>
           </div>
 
           <div className="address-box">
@@ -89,6 +96,23 @@ const Contact = () => {
               </div>
 
               <div className="form-group">
+                <label htmlFor="reason">Reason *</label>
+                <select
+                  id="reason"
+                  name="reason"
+                  value={formData.reason}
+                  onChange={handleChange}
+                  required
+                >
+                  <option value="general">General Inquiry</option>
+                  <option value="service">Request for Service</option>
+                  <option value="career">Join Metavara Technologies</option>
+                  <option value="vendor">Vendor Registration</option>
+                  <option value="other">Other Requests</option>
+                </select>
+              </div>
+
+              <div className="form-group">
                 <label htmlFor="message">Message *</label>
                 <textarea
                   id="message"
@@ -106,23 +130,6 @@ const Contact = () => {
               </button>
             </form>
           )}
-        </div>
-      </div>
-
-
-      <div className="map-section-full">
-        <h2>Our Location</h2>
-        <div className="map-container">
-          <iframe
-            title="Metavara Location"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.6891234567890!2d77.5945!3d12.9716!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTLCsDU4JzE3LjgiTiA3N8KwMzUnNDAuMiJF!5e0!3m2!1sen!2sin!4v1234567890"
-            width="100%"
-            height="400"
-            style={{ border: 0, borderRadius: '10px' }}
-            allowFullScreen=""
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          ></iframe>
         </div>
       </div>
     </div>

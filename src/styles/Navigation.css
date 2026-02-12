@@ -1,6 +1,6 @@
 /* Main Navigation */
 .main-nav {
-  background: #34495e;
+  background: #fff;
   position: sticky;
   top: 0;
   z-index: 1000;
@@ -8,31 +8,7 @@
 }
 
 .nav-header {
-  background: #2c3e50;
-  border-bottom: 2px solid #3498db;
-}
-
-.logo {
-  color: #fff;
-  font-size: 28px;
-  font-weight: bold;
-  padding: 20px;
-  letter-spacing: 1px;
-  text-align: center;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 15px;
-}
-
-.logo-image {
-  height: 50px;
-  width: auto;
-  object-fit: contain;
-}
-
-.logo span {
-  color: #3498db;
+  display: none;
 }
 
 .nav-content {
@@ -40,14 +16,83 @@
   margin: 0 auto;
   padding: 0 20px;
   position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 70px;
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  z-index: 1002;
+}
+
+.logo-image {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.logo-text {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  margin-left: 0;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  max-width: 0;
+  overflow: hidden;
+  transition: all 0.4s ease-in-out;
+}
+
+.navbar-logo:hover .logo-text {
+  opacity: 1;
+  max-width: 400px;
+  margin-left: 12px;
+}
+
+.logo-meta {
+  color: #60a5fa;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.logo-vara {
+  color: #1e3a8a;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.logo-technologies {
+  color: #333;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-left: 8px;
+}
+
+.navbar-logo:hover .logo-image {
+  transform: scale(1.05);
 }
 
 .nav-menu {
   display: flex;
   list-style: none;
-  gap: 0;
-  justify-content: center;
-  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  justify-content: flex-end;
+  align-items: center;
 }
 
 .nav-item {
@@ -56,7 +101,7 @@
 
 .nav-link {
   display: block;
-  color: #fff;
+  color: #333;
   text-decoration: none;
   padding: 15px 20px;
   font-size: 16px;
@@ -68,13 +113,13 @@
 }
 
 .nav-link:hover {
-  background: #2c3e50;
-  color: #3498db;
+  background: #f0f0f0;
+  color: #0ea5e9;
 }
 
 .nav-link.active {
-  background: #2c3e50;
-  color: #3498db;
+  background: #f0f0f0;
+  color: #0ea5e9;
 }
 
 /* Dropdown Menu */
@@ -82,7 +127,7 @@
   position: absolute;
   top: 100%;
   left: 0;
-  background: #2c3e50;
+  background: #fff;
   min-width: 250px;
   opacity: 0;
   visibility: hidden;
@@ -101,7 +146,7 @@
 
 .dropdown-item {
   display: block;
-  color: #fff;
+  color: #333;
   text-decoration: none;
   padding: 12px 20px;
   font-size: 14px;
@@ -111,14 +156,14 @@
 }
 
 .dropdown-item:hover {
-  background: #34495e;
+  background: #f0f0f0;
   padding-left: 25px;
-  color: #3498db;
+  color: #0ea5e9;
 }
 
 .dropdown-item.active {
-  background: #34495e;
-  color: #3498db;
+  background: #f0f0f0;
+  color: #0ea5e9;
 }
 
 /* Mobile Menu Toggle */
@@ -127,9 +172,10 @@
   background: none;
   border: none;
   color: #fff;
-  font-size: 28px;
+  font-size: 24px;
   cursor: pointer;
-  padding: 15px 20px;
+  padding: 10px;
+  z-index: 1002;
 }
 
 
@@ -140,16 +186,32 @@
   }
 
   .nav-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
     max-height: 0;
     overflow: hidden;
-    transition: max-height 0.3s;
+    transition: all 0.3s ease-in-out;
     flex-direction: column;
-    background: #2c3e50;
-    width: 100%;
+    background: #fff;
+    align-items: stretch;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   }
 
   .nav-menu.active {
-    max-height: 1000px;
+    max-height: 100vh;
+    padding-bottom: 20px;
+  }
+
+  .nav-item {
+    width: 100%;
+    text-align: left;
+  }
+
+  .nav-link {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 15px 20px;
   }
 
   .dropdown-menu {
@@ -159,10 +221,16 @@
     transform: none;
     max-height: 0;
     overflow: hidden;
-    background: #1e293b;
+    background: #fff;
+    width: 100%;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
   }
 
   .dropdown-menu.show {
-    max-height: 500px;
+    max-height: 1000px;
+  }
+
+  .dropdown-item {
+    padding-left: 30px;
   }
 }

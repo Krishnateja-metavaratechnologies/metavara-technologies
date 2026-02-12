@@ -1,5 +1,4 @@
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:8000/api';
-
+const API_BASE_URL = window.location.hostname === 'localhost' ? 'http://localhost:8000/api' : 'https://backend.metavaratechnologies.com/api';
 
 async function apiRequest(endpoint, options = {}) {
     const url = `${API_BASE_URL}${endpoint}`;
@@ -19,35 +18,59 @@ async function apiRequest(endpoint, options = {}) {
         const response = await fetch(url, config);
 
         const contentType = response.headers.get('content-type');
+
         if (contentType && !contentType.includes('application/json')) {
-            if (response.ok) {
-                return response;
-            }
+            if (response.ok) return response;
             throw new Error('Request failed');
         }
 
         const data = await response.json();
 
         if (!response.ok) {
-            throw new Error(data.error || data.message || 'Request failed');
+            throw new Error(data?.error || data?.message || 'Request failed');
         }
 
         return data;
+
     } catch (error) {
         console.error('API Request Error:', error);
         throw error;
     }
 }
 
-
 const apiService = {
+
     getPositions: async () => {
-        const response = await apiRequest('/applications/positions/');
-        return response.results || response.positions || response;
+        try {
+            const response = await apiRequest('/applications/positions/');
+
+
+            if (Array.isArray(response)) {
+                return response;
+            }
+
+            if (Array.isArray(response?.positions)) {
+                return response.positions;
+            }
+
+            if (Array.isArray(response?.results)) {
+                return response.results;
+            }
+
+            return [];
+
+        } catch (error) {
+            console.error("Failed to fetch positions:", error);
+            return [];
+        }
     },
 
     getPosition: async (id) => {
-        return apiRequest(`/applications/positions/${id}/`);
+        try {
+            return await apiRequest(`/applications/positions/${id}/`);
+        } catch {
+            return null;
+        }
     },
 
     submitApplication: async (applicationData, resumeFile = null) => {
@@ -68,21 +91,37 @@ const apiService = {
     },
 
     getApplications: async (token) => {
-        const response = await apiRequest('/applications/list/', {
-            headers: {
-                'Authorization': `Bearer ${token}`,
-            },
-        });
-        return response.results || response.applications || response;
+        try {
+            const response = await apiRequest('/applications/list/', {
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                },
+            });
+
+            if (Array.isArray(response)) return response;
+            if (Array.isArray(response?.applications)) return response.applications;
+            if (Array.isArray(response?.results)) return response.results;
+
+            return [];
+
+        } catch {
+            return [];
+        }
     },
 
     downloadResume: async (applicationId, token) => {
-        const response = await apiRequest(`/applications/${applicationId}/resume/`, {
+        return apiRequest(`/applications/${applicationId}/resume/`, {
             headers: {
                 'Authorization': `Bearer ${token}`,
             },
         });
-        return response.blob();
+    },
+
+    submitLead: async (leadData) => {
+        return apiRequest('/leads/contact/', {
+            method: 'POST',
+            body: JSON.stringify(leadData),
+        });
     },
 };
 
